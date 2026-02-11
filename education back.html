@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Education Background - Josphat Omondi</title>
+
+  <!-- React & ReactDOM via CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #0f172a, #1e293b, #0f172a);
+      color: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+    }
+
+    h1 {
+      color: #14b8a6;
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #cbd5e1;
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .intro {
+      text-align: center;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    .education-section {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .edu-card {
+      background: rgba(31, 41, 55, 0.95);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+    }
+
+    .edu-card h3 {
+      color: #14b8a6;
+      margin: 0 0 10px 0;
+    }
+
+    .edu-card p {
+      color: #cbd5e1;
+      margin: 4px 0;
+    }
+
+    .edu-card ul {
+      margin: 5px 0 0 20px;
+      padding: 0;
+    }
+
+    .edu-card ul li {
+      margin-bottom: 5px;
+    }
+
+    @media(max-width: 700px) {
+      h1 { font-size: 2.2rem; }
+      h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Education Background</h1>
+    <h2>Josphat Omondi</h2>
+    <p class="intro">
+      This section highlights my academic journey, key subjects, achievements, and extracurricular involvement.
+    </p>
+
+    <div id="education-root"></div>
+  </div>
+
+  <script type="text/babel">
+    const educationData = [
+      {
+        degree: "Bachelor of Science in Software Engineering",
+        institution: "Kirinyaga University",
+        dates: "2024 – 2028",
+        achievements: "Specialized in software development, algorithms, and data structures.",
+        keySubjects: ["Software Engineering Principles", "Database Systems", "Web Development", "Mobile App Development", "AI & Machine Learning"],
+        extraCurricular: ["Coding Clubs", "Hackathons", "Tech Workshops"]
+      },
+      {
+        degree: "High School Diploma",
+        institution: "Ober Boys High School",
+        dates: "2020 – 2023",
+        achievements: "Excelled in mathematics and sciences; participated in national competitions.",
+        keySubjects: ["Mathematics", "Physics", "Computer Science", "English"],
+        extraCurricular: ["Science Club", "Debate Team", "Sports Activities"]
+      }
+    ];
+
+    function EduCard({ edu }) {
+      return (
+        <div className="edu-card">
+          <h3>{edu.degree}</h3>
+          <p><strong>Institution:</strong> {edu.institution}</p>
+          <p><strong>Dates:</strong> {edu.dates}</p>
+          <p><strong>Achievements:</strong> {edu.achievements}</p>
+          <p><strong>Key Subjects / Focus Areas:</strong></p>
+          <ul>
+            {edu.keySubjects.map((subject, index) => (
+              <li key={index}>{subject}</li>
+            ))}
+          </ul>
+          <p><strong>Extracurricular / Activities:</strong></p>
+          <ul>
+            {edu.extraCurricular.map((activity, index) => (
+              <li key={index}>{activity}</li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    function EducationSection() {
+      return (
+        <section className="education-section">
+          {educationData.map((edu, index) => (
+            <EduCard key={index} edu={edu} />
+          ))}
+        </section>
+      );
+    }
+
+    ReactDOM.render(<EducationSection />, document.getElementById("education-root"));
+  </script>
+</body>
+</html>
